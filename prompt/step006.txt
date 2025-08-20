@@ -1,0 +1,7 @@
+TokenModule을 구현하세요.
+- src/modules/token/token.module.ts
+- src/modules/token/token.service.ts: web3 인스턴스 생성(provider=CHAIN_RPC), addresses.json 로딩, GovToken/Timelock/Governor/Vault ABI 최소 래퍼(메서드 서명만), operator 계정 구성(OPERATOR_PRIVATE_KEY)
+- src/modules/token/abi/*.json (필요 최소 ABI; Hardhat artifacts에서 발췌한 최소치로 스텁 가능)
+- src/modules/token/token.controller.ts: 헬스체크용 GET /api/token/addresses → 배포주소 반환
+
+변경 파일만 출력.

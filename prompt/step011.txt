@@ -1,0 +1,8 @@
+/web에 Vite React TS 앱 생성.
+- 페이지: Dashboard(잔액/최근원장 간단표), Exchange(양방향 폼), Governance(제안 생성/투표)
+- src/lib/api.ts: fetch 래퍼(baseURL=VITE_API_BASE_URL)
+- .env.example: VITE_API_BASE_URL=http://localhost:3000
+- 각 페이지는 API 호출만(온체인 직접 접근 없음)
+- 최소 UI만 (폼, 테이블)
+
+변경 파일만 출력.

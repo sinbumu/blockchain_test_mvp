@@ -1,0 +1,8 @@
+GovernanceModule 구현.
+- GET /api/governance/params → exchangeRate(온체인), 투표기간, 지연 등
+- POST /api/governance/proposals {newRate} → Governor에 setExchangeRate(newRate) 제안 생성(txHash 반환)
+- POST /api/governance/:id/votes {support} → castVoteBySig 또는 서버 전송 대행(데모 스텁)
+- 제안 상태 조회 GET /api/governance/:id
+
+TokenService에 필요한 governor 메서드 추가.
+변경 파일만 출력.

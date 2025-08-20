@@ -1,0 +1,8 @@
+목적: 빈 리포지토리에서 docker-compose 기반 모노레포(Dapp) 전체 구성을 Cursor로 단계별 생성. 각 단계는 맥락 부담을 줄이기 위해 1~2개 컴포넌트만 다룹니다.
+규칙: 각 프롬프트는 Cursor에 그대로 붙여넣어 사용하세요. 매 단계 후 git add . && git commit -m "stepX" 권장.
+
+공통 변수(모든 단계 상단에 붙여 사용 권장)
+프로젝트명: asset-exchange-dapp
+포트: API 3000, Web 5173, Ganache 8545, Postgres 5432, Adminer 8080
+기본 교환비율: EXCHANGE_RATE=100 (1 토큰 = 100 포인트)
+체인: 로컬은 Ganache. Dev/Prod는 CHAIN_RPC로 주입만.

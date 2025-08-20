@@ -1,0 +1,12 @@
+ExchangeModule에 P2T 흐름 구현.
+- POST /api/exchange/points-to-token {points}
+동작:
+1) DB 트랜잭션으로 포인트 차감 및 ledger 기록(reason='exchange_p2t')
+2) TokenService로 GovToken.mint(userAddress, tokenAmount) 실행
+3) OnchainTx 로그와 ledger에 txHash 연결
+4) 응답: { tokenMinted, txHash, newPointBalance }
+
+X-User-Id로 user 조회 → wallets.address 사용. 단위 환산: tokenAmount = points / EXCHANGE_RATE.
+에러 시 DB 롤백.
+
+변경 파일만 출력.

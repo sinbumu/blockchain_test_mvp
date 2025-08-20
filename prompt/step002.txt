@@ -1,0 +1,12 @@
+다음 서비스를 갖는 docker-compose.yml을 채워주세요.
+services:
+- db: postgres:15, env POSTGRES_USER=app, POSTGRES_PASSWORD=app, POSTGRES_DB=app, volume pgdata, port 5432
+- adminer: adminer, depends_on db, port 8080
+- ganache: trufflesuite/ganache:latest, port 8545, cmd: --wallet.mnemonic "test test test test test test test test test test test junk" --chain.chainId 1337
+- contracts: node:20-alpine, 작업디렉토리 /app/contract, volumes: repo 마운트, command: sh -c "npm ci && npx hardhat run scripts/deploy.ts --network local"
+- api: node:20-alpine, 작업디렉토리 /app/api, env: DATABASE_URL, CHAIN_RPC=http://ganache:8545, EXCHANGE_RATE=100, OPERATOR_PRIVATE_KEY=0xabc..., TOKEN_ADDRESS, GOVERNOR_ADDRESS, VAULT_ADDRESS(초기엔 비움), depends_on: [db, ganache, contracts], ports: 3000:3000
+- web: node:20-alpine, 작업디렉토리 /app/web, depends_on: [api], ports: 5173:5173
+
+네트워크 1개와 볼륨 pgdata 포함. 처음엔 contracts 결과물 주소가 없으므로, 이 단계에서는 placeholder로 빈 값 허용.
+README의 "실행 순서(요약)" 섹션에 docker-compose up 안내 3~4줄 추가.
+파일 변경분만 출력.

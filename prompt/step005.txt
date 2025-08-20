@@ -1,0 +1,10 @@
+/api 워크스페이스에 NestJS(Typescript) 프로젝트 생성. 설정:
+- 패키지: @nestjs/*, typeorm, pg, web3, dotenv, class-validator
+- src/modules: users, wallets, points, exchange, token, governance, listener, txlog (빈 모듈)
+- src/config: env.config.ts (dotenv 로딩), ormconfig.ts (TypeORM DataSource)
+- src/main.ts: validationPipe, prefix /api
+- entities 기본 스켈레톤: User, Wallet, PointBalance, PointLedger, ExchangeOrder, OnchainTx
+- .env.example: DATABASE_URL, CHAIN_RPC, EXCHANGE_RATE, OPERATOR_PRIVATE_KEY 등
+- package.json 스크립트: start:dev, migration:generate, migration:run
+
+파일 변경분만 출력.

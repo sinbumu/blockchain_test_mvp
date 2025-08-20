@@ -1,0 +1,20 @@
+당신은 코드 생성 도우미입니다. 빈 리포지토리에서 다음을 생성하세요.
+1) 모노레포 구조
+/
+├─ package.json (workspaces: ["contract","api","web"])
+├─ .editorconfig (2-space indent, utf-8)
+├─ .gitignore (node_modules, dist, .env, artifacts, coverage 등)
+├─ README.md (프로젝트 개요/실행 개요 섹션만 스텁)
+├─ docker-compose.yml (빈 스텁: services 키만)
+├─ /contract (빈)
+├─ /api (빈)
+├─ /web (빈)
+└─ /ops (빈)
+
+2) 루트 package.json에 공통 스크립트:
+- "bootstrap": 각 워크스페이스 설치
+- "format": prettier 실행(나중에 설치)
+
+3) 루트 README.md에는 “구성요소”, “실행 순서(요약)” 제목만 작성.
+
+요구사항: 실제 파일 생성. 불필요한 설명문 제외. 생성/수정한 파일 경로와 내용만 응답.

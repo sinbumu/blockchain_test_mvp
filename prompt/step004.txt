@@ -1,0 +1,5 @@
+Hardhat 테스트를 /contract/test에 추가:
+- token.spec.ts: mint, permit, votes 체크(스냅샷/위임 기본)
+- governor.spec.ts: 제안→투표→큐→실행 happy path 최소 시나리오
+- vault.spec.ts: deposit 이벤트 발생 및 exchangeRate 조회 테스트
+npm scripts에 "test" 추가. 변경 파일만 출력.

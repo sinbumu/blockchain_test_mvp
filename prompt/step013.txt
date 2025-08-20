@@ -1,0 +1,5 @@
+- /contract: npm test 통과 확인용 워크플로 또는 스크립트
+- /api: jest unit/e2e 최소 3개, "npm run test" 스크립트
+- 루트 README에 "테스트 방법" 섹션 추가
+
+변경 파일만 출력.

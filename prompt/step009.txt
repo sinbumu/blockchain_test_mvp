@@ -1,0 +1,12 @@
+T2P 흐름을 RedeemVault 이벤트 방식으로 구현.
+- POST /api/exchange/token-to-points {tokens}
+동작:
+1) 서버가 operator로 user 토큰 이동(permit 없으면 approve 대행 스텁) 후 Vault.deposit(tokens)
+2) 즉시 응답은 onchainTxHash
+3) ListenerModule이 Vault의 Deposited(user, amount, points) 이벤트를 구독하여 포인트 적립(reason='exchange_t2p')
+4) 적립 후 ExchangeOrder 상태를 DONE으로 업데이트
+
+listener:
+- src/modules/listener/listener.service.ts: web3 subscribe 또는 폴링으로 이벤트 수신
+
+변경 파일만 출력.

@@ -1,0 +1,14 @@
+{
+  "name": "@asset-exchange/contract",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "echo skipped",
+    "test": "echo skipped",
+    "deploy:local": "echo skipped"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "4.9.5"
+  }
+}
+

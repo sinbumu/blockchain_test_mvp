@@ -1,0 +1,6 @@
+/ops 디렉터리에 초기 실행 스크립트 추가.
+- seed.sql: 기본 유저/지갑(ganache 1번 주소)과 포인트 10_000 적립
+- makefile 또는 node 스크립트: 1) contracts 배포 확인 2) api 마이그레이션 3) seed 적용 4) 헬스체크
+- README 실행 가이드 보강: docker-compose up, 주소 파일 경로, Adminer 접속 정보, 시연 시나리오(P2T→T2P→거버넌스→재교환)
+
+변경 파일만 출력.

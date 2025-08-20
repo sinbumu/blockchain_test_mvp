@@ -1,0 +1,17 @@
+{
+  "name": "@asset-exchange/hardhat-deployer",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "deploy:local": "hardhat run scripts/deploy.js --network local"
+  },
+  "devDependencies": {
+    "hardhat": "^2.22.5",
+    "@nomicfoundation/hardhat-ethers": "^3.0.5",
+    "@openzeppelin/contracts": "4.9.5",
+    "chai": "^4.3.10",
+    "mocha": "^10.4.0",
+    "ethers": "^6.11.1"
+  }
+}
+

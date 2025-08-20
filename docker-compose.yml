@@ -1,0 +1,70 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - appnet
+
+  adminer:
+    image: adminer
+    depends_on:
+      - db
+    ports:
+      - "8080:8080"
+    networks:
+      - appnet
+
+  ganache:
+    image: trufflesuite/ganache:latest
+    command: >
+      --wallet.mnemonic "test test test test test test test test test test test junk"
+      --wallet.accounts "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80,1000000000000000000000"
+      --chain.chainId 1337
+    ports:
+      - "8545:8545"
+    networks:
+      - appnet
+
+  api:
+    image: node:20-alpine
+    working_dir: /app/api
+    volumes:
+      - ./:/app
+    env_file:
+      - ./api/.env
+    depends_on:
+      - db
+      - ganache
+    ports:
+      - "3000:3000"
+    command: sh -c "npm install && npm run start:dev"
+    networks:
+      - appnet
+
+  web:
+    image: node:20-alpine
+    working_dir: /app/web
+    volumes:
+      - ./:/app
+    depends_on:
+      - api
+    ports:
+      - "5173:5173"
+    command: sh -c "npm install && npm run dev -- --host"
+    networks:
+      - appnet
+
+networks:
+  appnet:
+    name: asset-exchange-net
+
+volumes:
+  pgdata:
+

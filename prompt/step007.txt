@@ -1,0 +1,8 @@
+PointsModule을 구현.
+- 엔드포인트:
+  - GET /api/points/balance → 현재 유저(임시: X-User-Id 헤더)의 포인트 잔액
+  - POST /api/points/grant {amount} (관리자용) → 원장 기록
+- 서비스: 트랜잭션 처리, PointLedger에 reason('grant') 기록
+- 마이그레이션/엔터티 구체화: PointBalance(balance numeric), PointLedger(delta, reason, refId, txHash, createdAt)
+간단한 e2e 테스트 1개 포함.
+변경 파일만 출력.

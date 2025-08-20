@@ -1,0 +1,11 @@
+{
+  "name": "asset-exchange-dapp",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["contract", "api", "web"],
+  "scripts": {
+    "bootstrap": "npm install -ws",
+    "format": "prettier --write ."
+  }
+}
+

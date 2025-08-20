@@ -1,0 +1,12 @@
+{
+  "name": "@asset-exchange/ops",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@openzeppelin/contracts": "4.9.5",
+    "solc": "^0.8.20",
+    "web3": "^4.7.0"
+  }
+}
+

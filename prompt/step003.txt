@@ -1,0 +1,15 @@
+/contract 워크스페이스에 Hardhat(TypeScript) 프로젝트를 초기화하고 다음을 생성:
+- package.json (hardhat, typescript, ts-node, @openzeppelin/contracts 설치 스크립트)
+- hardhat.config.ts: 네트워크 "local"(url: http://ganache:8545, chainId 1337)
+- contracts/
+  - GovernanceToken.sol (ERC20, ERC20Permit, ERC20Votes, AccessControl; name "GovToken", symbol "GOV")
+  - MyGovernor.sol (OZ Governor + TimelockController 조합; 투표기간/지연 기본값 간단히)
+  - RedeemVault.sol (토큰 deposit 받고 Deposited(user, amount, points) 이벤트 발생; exchangeRate는 저장)
+- scripts/deploy.ts:
+  1) GovToken 배포 → MINTER_ROLE을 deployer에 부여
+  2) Timelock+Governor 배포 및 연결
+  3) RedeemVault 배포(초기 exchangeRate=100, token 주소 세팅)
+  4) project 루트 공유 경로(../contract/artifacts/addresses.json)에 주소 저장
+- tsconfig.json
+
+요구사항: 컴파일/배포가 로컬 Ganache에서 동작하도록. 생성/수정 파일 내용만 출력.
